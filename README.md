@@ -1,16 +1,67 @@
-# React + Vite
+# densilraja.github.io
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Source of my GitHub Pages site: a single-page portfolio built with React and Vite, showing the
+services I offer, selected projects, skills, my working process and a contact section.
 
-Currently, two official plugins are available:
+<!-- TODO(Densil): this is the older React portfolio; portfolio-website is the newer one. Say here which one is current and link to it, or update this site so both match. -->
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Sections
 
-## React Compiler
+- **Home:** hero with a short introduction
+- **Services:** React development, Spring Boot APIs, full stack development, database
+  integration, authentication and deployment
+- **Projects:** ScanCrunch (QR-based food ordering), Employee Management System and
+  Attendance Management System
+- **Skills:** frontend, backend and other tools
+- **Process:** how I work on a project
+- **Contact:** call to action and footer
+- Responsive navigation with a mobile menu
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+| Part | Technology |
+| --- | --- |
+| UI | React 19 (function components and hooks) |
+| Build | Vite 8 |
+| Styling | Plain CSS (`App.css`, `index.css`) |
+| Linting | ESLint 10 with React Hooks rules |
+| Deploy | `gh-pages` package to GitHub Pages |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+Requirements: Node.js 20 or later.
+
+```bash
+git clone https://github.com/densilraja/densilraja.github.io.git
+cd densilraja.github.io
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Other scripts:
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run deploy` | Build, then publish `dist/` with `gh-pages` |
+
+## Project structure
+
+```
+src/
+├── App.jsx      # all sections; projects, services and skills are arrays at the top
+├── App.css      # section styles
+├── index.css    # global styles
+└── main.jsx     # React entry point
+public/          # favicon and icons
+```
+
+To change the content, edit the `projects`, `services` and `skills` arrays at the top of
+`src/App.jsx`.
+
+## Known gaps
+
+- Project cards point to images under `public/projects/`, which are not in the repository yet,
+  so the images don't show.
+- Project links go to the GitHub profile rather than to each project's repository.
